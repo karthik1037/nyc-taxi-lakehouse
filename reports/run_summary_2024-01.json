@@ -1,0 +1,45 @@
+{
+  "file": "yellow_tripdata_2024-01.parquet",
+  "month": "2024-01",
+  "stages": {
+    "bronze": {
+      "seconds": 23.6,
+      "result": 2964624
+    },
+    "silver": {
+      "seconds": 23.0,
+      "result": {
+        "bronze_rows": 2964624,
+        "rejected_rows": 127496,
+        "duplicate_rows_removed": 0,
+        "silver_rows": 2837128,
+        "reject_reasons": {
+          "non_positive_distance": 59591,
+          "non_positive_fare": 34528,
+          "invalid_passenger_count": 30658,
+          "duration_too_long": 1772,
+          "non_positive_duration": 870,
+          "distance_too_long": 59,
+          "pickup_outside_file_month": 18
+        },
+        "reconciles": true
+      }
+    },
+    "gold": {
+      "seconds": 26.9,
+      "result": {
+        "dim_zone_rows": 265,
+        "fact_rows": 2837128,
+        "daily_rows": 31,
+        "top_zone": {
+          "borough": "Manhattan",
+          "zone": "Midtown Center",
+          "trips": 138549,
+          "revenue": 3318278.04,
+          "trip_rank": 1
+        }
+      }
+    }
+  },
+  "total_seconds": 73.5
+}

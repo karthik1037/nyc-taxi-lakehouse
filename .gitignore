@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/lakehouse/
+data/raw/*.parquet
+spark-warehouse/
+metastore_db/
+derby.log
+airflow_home/
